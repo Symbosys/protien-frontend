@@ -323,6 +323,10 @@ export default function ProductDetail() {
         : "Protein & Nutrients"
     : mockProduct?.brand || "Protein & Nutrients";
 
+  const visibleReviews = (dbProduct?.reviews || []).filter(
+    (rev) => rev.isActive !== false,
+  );
+
   const product = dbProduct
     ? {
         id: dbProduct.id,
@@ -1195,7 +1199,7 @@ export default function ProductDetail() {
                     : "text-gray-400 hover:text-gray-700",
                 )}
               >
-                Customer Reviews ({dbProduct?.numReviews || 0})
+                Customer Reviews ({visibleReviews.length})
                 {activeTab === "reviews" && (
                   <span className="absolute bottom-0 left-0 right-0 h-1 bg-[#8A1B28] rounded-t-full" />
                 )}
@@ -1320,7 +1324,7 @@ export default function ProductDetail() {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                   {/* Reviews List */}
                   <div className="lg:col-span-2 space-y-4">
-                    {!dbProduct?.reviews || dbProduct.reviews.length === 0 ? (
+                    {visibleReviews.length === 0 ? (
                       <div className="text-center py-8 bg-gray-50 rounded-2xl border border-gray-100">
                         <Star className="h-8 w-8 text-gray-300 mx-auto mb-2" />
                         <p className="text-sm text-gray-600 font-medium">
@@ -1331,7 +1335,7 @@ export default function ProductDetail() {
                         </p>
                       </div>
                     ) : (
-                      dbProduct.reviews.map((rev) => {
+                      visibleReviews.map((rev) => {
                         const revName = rev.user
                           ? `${rev.user.firstName || ""} ${rev.user.lastName || ""}`.trim() ||
                             "Verified Buyer"
