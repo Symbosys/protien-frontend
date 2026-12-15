@@ -23,19 +23,20 @@ import BlogDetail from "@/pages/BlogDetail";
 export const revalidate = 300;
 
 interface BlogDetailPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({
   params,
 }: BlogDetailPageProps): Promise<Metadata> {
-  const { blog } = await fetchBlogDetailServer(params.slug, true);
+  const { slug } = await params;
+  const { blog } = await fetchBlogDetailServer(slug, true);
 
   if (!blog) {
     return buildPageMetadata({
       title: "Article Not Found",
       description: `Read fitness and sports nutrition guides at ${BRAND.name}.`,
-      path: `/blog/${encodeURIComponent(params.slug)}`,
+      path: `/blog/${encodeURIComponent(slug)}`,
       noIndex: true,
       follow: true,
     });
@@ -64,14 +65,15 @@ export async function generateMetadata({
 export default async function BlogDetailRoutePage({
   params,
 }: BlogDetailPageProps) {
+  const { slug } = await params;
   const queryClient = makeServerQueryClient();
-  const { blog } = await fetchBlogDetailServer(params.slug, true);
+  const { blog } = await fetchBlogDetailServer(slug, true);
 
   await Promise.allSettled([
     prefetchChromeCategories(queryClient),
     blog
       ? Promise.resolve(
-          queryClient.setQueryData(blogKeys.detail(params.slug), blog),
+          queryClient.setQueryData(blogKeys.detail(slug), blog),
         )
       : Promise.resolve(),
     queryClient.prefetchQuery({

@@ -40,13 +40,14 @@ function getParam(
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: SearchParamsRecord;
+  searchParams: Promise<SearchParamsRecord>;
 }): Promise<Metadata> {
-  const category = getParam(searchParams, "category");
-  const subCategory = getParam(searchParams, "subcategory", "subCategory");
-  const brandId = getParam(searchParams, "brandId");
-  const goal = getParam(searchParams, "goal");
-  const search = getParam(searchParams, "search", "q", "query", "searchQuery");
+  const sp = await searchParams;
+  const category = getParam(sp, "category");
+  const subCategory = getParam(sp, "subcategory", "subCategory");
+  const brandId = getParam(sp, "brandId");
+  const goal = getParam(sp, "goal");
+  const search = getParam(sp, "search", "q", "query", "searchQuery");
 
   let brandName: string | undefined;
   if (brandId) {
@@ -94,17 +95,18 @@ export async function generateMetadata({
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: SearchParamsRecord;
+  searchParams: Promise<SearchParamsRecord>;
 }) {
-  const category = getParam(searchParams, "category");
-  const subCategory = getParam(searchParams, "subcategory", "subCategory");
-  const brandId = getParam(searchParams, "brandId");
-  const karat = getParam(searchParams, "karat");
-  const weight = getParam(searchParams, "weight");
-  const priceRange = getParam(searchParams, "priceRange");
-  const stock = getParam(searchParams, "stock");
-  const search = getParam(searchParams, "search", "q", "query", "searchQuery");
-  const sort = (getParam(searchParams, "sort") || "newest") as GetProductsParams["sort"];
+  const sp = await searchParams;
+  const category = getParam(sp, "category");
+  const subCategory = getParam(sp, "subcategory", "subCategory");
+  const brandId = getParam(sp, "brandId");
+  const karat = getParam(sp, "karat");
+  const weight = getParam(sp, "weight");
+  const priceRange = getParam(sp, "priceRange");
+  const stock = getParam(sp, "stock");
+  const search = getParam(sp, "search", "q", "query", "searchQuery");
+  const sort = (getParam(sp, "sort") || "newest") as GetProductsParams["sort"];
 
   const infiniteParams: Omit<GetProductsParams, "page"> = {
     limit: 20,

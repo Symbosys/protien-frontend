@@ -27,19 +27,20 @@ import ProductDetail from "@/pages/ProductDetail";
 export const revalidate = 300;
 
 interface ProductPageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
-  const { product } = await fetchProductDetailServer(params.id, true);
+  const { id } = await params;
+  const { product } = await fetchProductDetailServer(id, true);
 
   if (!product) {
     return buildPageMetadata({
       title: "Product Not Found",
       description: `Browse 100% authentic whey protein, creatine, pre-workout and sports nutrition supplements at ${BRAND.name}.`,
-      path: `/product/${encodeURIComponent(params.id)}`,
+      path: `/product/${encodeURIComponent(id)}`,
       noIndex: true,
       follow: true,
     });
@@ -92,14 +93,15 @@ export async function generateMetadata({
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
+  const { id } = await params;
   const queryClient = makeServerQueryClient();
-  const { product } = await fetchProductDetailServer(params.id, true);
+  const { product } = await fetchProductDetailServer(id, true);
 
   await Promise.allSettled([
     prefetchChromeCategories(queryClient),
     product
       ? Promise.resolve(
-          queryClient.setQueryData(productKeys.detail(params.id), product),
+          queryClient.setQueryData(productKeys.detail(id), product),
         )
       : Promise.resolve(),
     product?.categoryId

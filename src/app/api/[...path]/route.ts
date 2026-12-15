@@ -6,10 +6,11 @@ const BACKEND_BASE = "https://protien-backend.vercel.app/api";
 
 async function proxy(
   request: NextRequest,
-  { params }: { params: { path: string[] } }
+  context: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    const subPath = (params.path || []).join("/");
+    const { path } = await context.params;
+    const subPath = (path || []).join("/");
     const search = request.nextUrl.search || "";
     const targetUrl = `${BACKEND_BASE}/${subPath}${search}`;
 
