@@ -64,6 +64,7 @@ export interface DBProduct {
     rating: number;
     comment: string;
     reply: string | null;
+    isActive?: boolean;
     createdAt: string;
     user: {
       firstName: string;

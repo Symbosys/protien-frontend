@@ -45,7 +45,7 @@ export default function Testimonials() {
     return null;
   }
 
-  const rawReviews = data?.reviews || [];
+  const rawReviews = (data?.reviews || []).filter((r) => r.isActive !== false);
 
   if (rawReviews.length === 0) {
     return null;

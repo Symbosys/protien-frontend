@@ -22,6 +22,7 @@ export interface ReviewItem {
   date: string;
   reply: string | null;
   status: string;
+  isActive?: boolean;
 }
 
 export interface FetchReviewsResponse {
