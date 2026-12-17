@@ -22,7 +22,7 @@ import { useTrackOrderQuery } from '@/api/hooks/order.hooks';
 const processImageUrl = (url: string | null | undefined) => {
   if (!url) return 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?q=80&w=400&auto=format&fit=crop';
   if (url.startsWith('http')) return url;
-  return `http://localhost:4000${url}`;
+  return `https://api.fuelandnutrients.com${url}`;
 };
 
 export default function TrackOrder() {

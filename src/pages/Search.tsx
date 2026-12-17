@@ -40,7 +40,7 @@ export default function SearchPage() {
       return finalUrl;
     const clientBaseUrl = apiClient.defaults.baseURL || "";
     const baseUrl =
-      clientBaseUrl.replace("/api", "") || "http://localhost:4000";
+      clientBaseUrl.replace("/api", "") || "https://api.fuelandnutrients.com";
     return `${baseUrl}${finalUrl.startsWith("/") ? "" : "/"}${finalUrl}`;
   };
 

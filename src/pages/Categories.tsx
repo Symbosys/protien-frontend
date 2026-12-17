@@ -47,7 +47,7 @@ export default function CategoriesPage() {
       return url;
     const baseUrl = process.env.NEXT_PUBLIC_API_URL
       ? process.env.NEXT_PUBLIC_API_URL.replace("/api", "")
-      : "http://192.168.1.2:4000";
+      : "https://api.fuelandnutrients.com";
     return `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
   };
 

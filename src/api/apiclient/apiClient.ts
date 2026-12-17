@@ -4,7 +4,7 @@ import axios from "axios";
 // Fallback to backend URL if running server-side.
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ||
-  (typeof window !== "undefined" ? "/api" : "https://protien-backend.vercel.app/api");
+  (typeof window !== "undefined" ? "/api" : "https://api.fuelandnutrients.com/api");
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,

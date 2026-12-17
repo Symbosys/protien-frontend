@@ -23,7 +23,7 @@ function processImageUrl(url: any): string {
     return str;
   const baseUrl = process.env.NEXT_PUBLIC_API_URL
     ? process.env.NEXT_PUBLIC_API_URL.replace("/api", "")
-    : "http://192.168.1.2:4000";
+    : "https://api.fuelandnutrients.com";
   return `${baseUrl}${str.startsWith("/") ? "" : "/"}${str}`;
 }
 

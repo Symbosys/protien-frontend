@@ -136,7 +136,7 @@ export default function ProductDetail() {
     if (url.startsWith("http://") || url.startsWith("https://")) return url;
     const baseUrl = process.env.NEXT_PUBLIC_API_URL
       ? process.env.NEXT_PUBLIC_API_URL.replace("/api", "")
-      : "http://192.168.1.2:4000";
+      : "https://api.fuelandnutrients.com";
     return `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
   };
 
@@ -481,7 +481,7 @@ export default function ProductDetail() {
     if (s.startsWith("http") || s.startsWith("data:") || s.startsWith("blob:"))
       return s;
     const base = (
-      process.env.NEXT_PUBLIC_API_URL ?? "http://192.168.1.2:4000"
+      process.env.NEXT_PUBLIC_API_URL ?? "https://api.fuelandnutrients.com"
     ).replace("/api", "");
     return `${base}${s.startsWith("/") ? "" : "/"}${s}`;
   }

@@ -87,7 +87,7 @@ export default function ProductsPage() {
       return finalUrl;
     const baseUrl = process.env.NEXT_PUBLIC_API_URL
       ? process.env.NEXT_PUBLIC_API_URL.replace("/api", "")
-      : "http://localhost:4000";
+      : "https://api.fuelandnutrients.com";
     return `${baseUrl}${finalUrl.startsWith("/") ? "" : "/"}${finalUrl}`;
   };
 

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-const BACKEND_BASE = "https://protien-backend.vercel.app/api";
+const BACKEND_BASE = "https://api.fuelandnutrients.com/api";
 
 async function proxy(
   request: NextRequest,

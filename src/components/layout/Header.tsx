@@ -83,7 +83,7 @@ export default function Header() {
 
     const clientBaseUrl = apiClient.defaults.baseURL || "";
     const baseUrl =
-      clientBaseUrl.replace("/api", "") || "http://192.168.1.2:4000";
+      clientBaseUrl.replace("/api", "") || "https://api.fuelandnutrients.com";
 
     return `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
   };

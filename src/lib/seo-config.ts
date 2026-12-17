@@ -8,7 +8,7 @@ export const BACKEND_API_URL = (
   process.env.NEXT_PUBLIC_API_URL &&
   process.env.NEXT_PUBLIC_API_URL.startsWith("http")
     ? process.env.NEXT_PUBLIC_API_URL
-    : "https://protien-backend.vercel.app/api"
+    : "https://api.fuelandnutrients.com/api"
 ).replace(/\/+$/, "");
 
 export const BACKEND_ORIGIN = BACKEND_API_URL.replace(/\/api$/, "");
