@@ -6,6 +6,7 @@ const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   (typeof window !== "undefined" ? "/api" : "https://api.fuelandnutrients.com/api");
 
+  
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   headers: {
